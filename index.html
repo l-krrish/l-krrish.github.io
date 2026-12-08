@@ -37,18 +37,30 @@ h1{font:500 clamp(48px,7vw,84px)/1 Newsreader,Georgia,serif;letter-spacing:-.025
 .now span{color:var(--acc);font-weight:600}
 h2{font:500 clamp(28px,3vw,36px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
 .sub{color:var(--mute);margin:0 0 24px;max-width:40em}
-.tl{border-top:1px solid var(--ink);padding-top:10px}
-.axis{position:relative;height:22px;margin-left:var(--lab);font-size:13px;color:var(--mute)}
-.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;height:46px;border-bottom:1px solid var(--rule)}
-.row .n{font-size:14px;padding-right:12px;line-height:1.25}
-.row .n small{display:block;color:var(--mute);font-size:13px}
-.track{position:relative;height:100%;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--m) - 1px),var(--rule) calc(var(--m) - 1px) var(--m))}
-.bar{position:absolute;top:13px;height:20px;background:var(--ink);border-radius:2px}
-.bar.cur{background:var(--acc)}
-.bar.cur::after{content:"";position:absolute;right:-1px;top:-4px;bottom:-4px;width:2px;background:var(--acc)}
-.today{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--acc)}
-.tl{--lab:240px;position:relative}
+.tl{--lab:230px;border-top:1px solid var(--ink)}
+.tl .hd,.tl .row,.tl .ft{display:grid;grid-template-columns:var(--lab) minmax(0,1fr)}
+.tl .hd>div:first-child{font-size:13px;color:var(--mute);align-self:end;padding-bottom:10px}
+.terms{position:relative;height:52px}
+.term{position:absolute;top:0;bottom:0;padding:10px 0 0 8px;font-size:13px;line-height:1.3;color:var(--mute);white-space:nowrap;overflow:hidden}
+.term b{display:block;color:var(--ink);font-weight:600}
+.term .s{display:none}
+.tbody{position:relative}
+.ov{position:absolute;top:0;bottom:0;left:var(--lab);right:0;pointer-events:none}
+.ov i{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
+.ov i.alt{background:var(--soft)}
+.ov .now{border-left:2px solid var(--acc);background:none}
+.tl .row{position:relative;height:60px;align-items:center;border-bottom:1px solid var(--rule)}
+.who{display:flex;gap:10px;align-items:center;padding-right:12px}
+.who img{width:30px;height:30px;border-radius:6px;border:1px solid var(--rule);background:#fff;flex:none}
+.who b{display:block;font-weight:500;font-size:14px;line-height:1.2}
+.who small{color:var(--mute);font-size:13px}
+.track{position:relative;height:100%}
+.bar{position:absolute;top:15px;height:30px;border-radius:4px;background:var(--ink)}
+.bar.cur{border-radius:4px 0 0 4px;background:linear-gradient(90deg,var(--acc) calc(100% - 22px),color-mix(in srgb,var(--acc) 30%,transparent))}
+.bl{position:absolute;top:15px;line-height:30px;font-size:13px;white-space:nowrap;color:var(--mute)}
+.bl.in{color:var(--bg);font-weight:500}
+.ft{height:30px}
+.ft .track span{position:absolute;top:6px;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--acc);white-space:nowrap}
 .job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,4vw,56px);padding-block:28px;border-top:1px solid var(--rule)}
 .job:first-of-type{border-top:1px solid var(--ink)}
 .when{font-size:14px;color:var(--mute)}
@@ -80,8 +92,8 @@ footer{border-top:1px solid var(--ink);display:flex;justify-content:space-betwee
 footer h2{margin:0}
 footer .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
 .scroll{overflow-x:auto}
-@media(max-width:860px){.top{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:10px}.feat{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.tl{--lab:150px}}
-@media(max-width:600px){.tl{--lab:112px}.row .n small{display:none}.idx thead{display:none}.idx tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.idx td{border:0;padding:2px 0}.idx td:first-child{white-space:normal}}
+@media(max-width:860px){.top{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:10px}.feat{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.tl{--lab:150px}.who small{display:none}.term .l{display:none}.term .s{display:inline}.term{padding-left:5px}}
+@media(max-width:600px){.tl{--lab:46px}.who b{display:none}.term .l{display:none}.term .s{display:inline}.term{padding-left:5px}.idx thead{display:none}.idx tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.idx td{border:0;padding:2px 0}.idx td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -150,7 +162,7 @@ footer .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
 
 <script>
 {
-const NOW=new Date(2026,10,30);
+const NOW=new Date();
 const jobs=[
  {t:"QEYSSat Simulator Development Intern",co:"Institute for Quantum Computing · Canadian Space Agency",short:"IQC",place:"Waterloo, ON",s:[2026,8],e:null,img:"assets/iqc.png",full:1,
   b:["Engineered derivative-free optimizers (MADS and trust-region methods with linear and quadratic surrogates) over Latin hypercube starting points, running parallel HPC simulations to maximize QKD secret key rates.","Integrated a radiation-aware single-photon detector noise model across 7 core files and 4 channels of the QEYSSat simulation suite (970+ commits, 15+ contributors), regenerating a 180-day calibration dataset."],
@@ -167,13 +179,19 @@ const jobs=[
 ];
 const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=d=>d?M[d[1]]+" "+d[0]:"Present";
-const start=new Date(2025,5,1),end=new Date(2027,0,1),span=end-start;
-const pct=d=>((d-start)/span*100);
+const start=new Date(2025,4,1),end=new Date(2027,4,1),span=end-start;
+const pct=d=>Math.min(100,Math.max(0,(d-start)/span*100));
 const ds=a=>new Date(a[0],a[1],1),de=a=>a?new Date(a[0],a[1]+1,1):NOW;
-const months=(end.getFullYear()-2025)*12-5;
-let ax=[];for(let i=0;i<=months;i+=3){const d=new Date(2025,5+i,1);ax.push(`<span style="left:${pct(d)}%">${M[d.getMonth()]}${d.getMonth()===0||i===0?" "+String(d.getFullYear()).slice(2):""}</span>`)}
+const range=j=>{const a=M[j.s[1]],y=j.s[0];if(!j.e)return `${a} ${y} – now`;return j.e[0]===y?`${a} – ${M[j.e[1]]} ${y}`:`${a} ${y} – ${M[j.e[1]]} ${j.e[0]}`};
+const terms=[];for(let i=0;i<6;i++){const d=new Date(2025,4+i*4,1),n=["Winter","Spring","Fall"][Math.floor(d.getMonth()/4)],y=d.getFullYear();terms.push({l:pct(d),w:100/6,n,y})}
+const roleS={IQC:"QEYSSat Simulator Intern",Rogers:"ML Engineering Intern","ASIC Team":"Analog Design Member","BMS Solutions":"Software Dev Intern"};
+const rs=j=>{const a=M[j.s[1]],y="’"+String(j.s[0]).slice(2);if(!j.e)return `${a} ${y} – now`;return `${a}–${M[j.e[1]]} ${"’"+String(j.e[0]).slice(2)}`};
 const order=[...jobs].sort((a,b)=>ds(a.s)-ds(b.s));
-document.getElementById("tl").innerHTML=`<div class="axis">${ax.join("")}</div>`+order.map(j=>{const l=pct(ds(j.s)),r=pct(de(j.e));return `<div class="row"><div class="n">${j.short}<small>${j.place}</small></div><div class="track" style="--m:${100/months}%"><div class="bar${j.e?"":" cur"}" style="left:${l}%;width:${r-l}%" title="${fmt(j.s)} – ${fmt(j.e)}"></div><div class="today" style="left:${pct(NOW)}%"></div></div></div>`}).join("");
+const tp=pct(NOW);
+document.getElementById("tl").innerHTML=`<div class="hd"><div>Terms</div><div class="terms">${terms.map(t=>`<div class="term" style="left:${t.l}%;width:${t.w}%"><b><span class="l">${t.n} ${t.y}</span><span class="s">${t.n[0]}${String(t.y).slice(2)}</span></b><span class="l">${t.n==="Fall"?"Sep – Dec":t.n==="Winter"?"Jan – Apr":"May – Aug"}</span></div>`).join("")}</div></div><div class="tbody"><div class="ov">${terms.map((t,i)=>`<i class="${i%2?"alt":""}" style="left:${t.l}%;width:${t.w}%"></i>`).join("")}<i class="now" style="left:${tp}%"></i></div>`+order.map(j=>{const l=pct(ds(j.s)),r=pct(de(j.e));return `<div class="row"><div class="who"><img src="${j.img}" alt="${j.short} logo"><div><b>${j.short==="ASIC Team"?"UW ASIC":j.short}</b><small>${roleS[j.short]}</small></div></div><div class="track"><div class="bar${j.e?"":" cur"}" style="left:${l}%;width:${r-l}%" title="${j.t} · ${range(j)}"></div><span class="bl" data-f="${rs(j)}" data-s="${rs(j)}"></span></div></div>`}).join("")+`</div><div class="ft"><div></div><div class="track"><span style="left:${tp}%">Today</span></div></div>`;
+const fit=()=>{document.querySelectorAll("#tl .row .track").forEach(t=>{const b=t.querySelector(".bar"),s=t.querySelector(".bl"),tw=t.clientWidth,bw=b.offsetWidth,l=b.offsetLeft;s.className="bl";s.textContent=tw>520?s.dataset.f:s.dataset.s;let w=s.offsetWidth;if(w+20>bw&&tw>520){s.textContent=s.dataset.s;w=s.offsetWidth}if(w+20<=bw){s.classList.add("in");s.style.left=(l+10)+"px"}else if(!b.classList.contains("cur")&&l+bw+8+w<=tw){s.style.left=(l+bw+8)+"px"}else{s.style.left=Math.max(0,l-8-w)+"px"}})};
+const tlro=new ResizeObserver(fit);tlro.observe(document.getElementById("tl"));
+if(document.fonts)document.fonts.ready.then(fit);addEventListener("load",fit);
 document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job"><div class="when"><b>${fmt(j.s)} – ${fmt(j.e)}</b>${j.place}</div><div><div class="org"><div class="mark">${j.img?`<img src="${j.img}" alt=""${j.full?' class="full"':''}>`:j.mark}</div><div><h3>${j.t}</h3><div class="co">${j.co}</div></div></div><ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join("")}</div></div></article>`).join("");
 const feat=[
  {k:"NVIDIA 6G Developer Program · C++20, CUDA",t:"Aerial signal processing modules",d:"Shipped ScaleModule (CUDA-graph tensor scaling, microsecond latency) and PowerNormModule (epsilon-guarded Lp normalization) into NVIDIA's open-source Aerial Framework, with full tests and review."},
