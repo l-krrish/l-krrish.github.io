@@ -1,939 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Krrish's Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --bg: #03050a;
-  --surface: #070c14;
-  --panel: #0a1020;
-  --border: #0f2040;
-  --accent: #e10600;
-  --gold: #c8972a;
-  --gold2: #f0c040;
-  --arc: #00cfff;
-  --arc2: #60e8ff;
-  --green: #00ff88;
-  --yellow: #ffd700;
-  --white: #d8eaf8;
-  --muted: #3a5070;
-  --jarvis: #1a3a5c;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-display: 'Orbitron', monospace;
-  --font-term: 'Share Tech Mono', monospace;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: var(--font-mono);
-  overflow-x: hidden;
-  cursor: none;
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  top: -30vh; left: 50%;
-  transform: translateX(-50%);
-  width: 80vw; height: 60vh;
-  background: radial-gradient(ellipse at center, rgba(0,160,255,0.05) 0%, transparent 70%);
-  pointer-events: none; z-index: 0;
-}
-
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px);
-  pointer-events: none; z-index: 1000;
-}
-
-/* ── CURSOR ── */
-#cursor {
-  position: fixed; width: 14px; height: 14px;
-  border: 2px solid var(--arc); border-radius: 50%;
-  pointer-events: none; z-index: 9999;
-  box-shadow: 0 0 8px var(--arc);
-  transition: transform 0.08s;
-}
-#cursor::after {
-  content: ''; position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 3px; height: 3px; background: var(--arc); border-radius: 50%;
-  box-shadow: 0 0 6px var(--arc);
-}
-#cursor-dot {
-  position: fixed; width: 4px; height: 4px;
-  background: var(--gold); border-radius: 50%;
-  pointer-events: none; z-index: 9998;
-}
-
-/* ── HEX GRID ── */
-.hex-bg {
-  position: fixed; inset: 0; opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0 34L0 84V52l28 16 28-16v32L28 100z' fill='none' stroke='%2300cfff' stroke-width='0.5'/%3E%3C/svg%3E");
-  pointer-events: none; z-index: 1;
-}
-
-/* ── STATUS BAR ── */
-.statusbar {
-  position: fixed; top: 0; left: 0; right: 0; height: 30px;
-  background: linear-gradient(90deg, #0a0005, #1a0008 40%, #0d1530);
-  border-bottom: 1px solid var(--accent);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 20px; z-index: 500;
-  font-family: var(--font-term); font-size: 11px; letter-spacing: 0.1em;
-}
-.statusbar::after {
-  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, var(--accent), var(--gold), var(--arc), var(--gold), var(--accent));
-  opacity: 0.5;
-}
-.sb-l { display: flex; gap: 20px; align-items: center; }
-.sb-r { display: flex; gap: 16px; align-items: center; color: var(--arc); }
-.sb-tag {
-  background: rgba(225,6,0,0.15); border: 1px solid rgba(225,6,0,0.35);
-  padding: 2px 8px; font-size: 10px; letter-spacing: 0.15em; color: var(--accent);
-}
-.sb-tag.b { background: rgba(0,207,255,0.1); border-color: rgba(0,207,255,0.3); color: var(--arc); }
-
-.arc-mini {
-  width: 10px; height: 10px; border: 1px solid var(--arc); border-radius: 50%;
-  position: relative; display: inline-block; vertical-align: middle; margin-right: 4px;
-  animation: arcSpin 2s linear infinite;
-}
-.arc-mini::after {
-  content: ''; position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 4px; height: 4px; background: var(--arc); border-radius: 50%; box-shadow: 0 0 4px var(--arc);
-}
-@keyframes arcSpin {
-  0%  { box-shadow: 0 0 3px var(--arc); }
-  50% { box-shadow: 0 0 8px var(--arc); }
-  100%{ box-shadow: 0 0 3px var(--arc); }
-}
-
-/* ── SIDE LEFT ── */
-.side-left {
-  position: fixed; left: 0; top: 30px; bottom: 0; width: 52px;
-  background: linear-gradient(180deg, #07000a, #030510);
-  border-right: 1px solid var(--accent); z-index: 400;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 16px 0; gap: 6px; overflow: hidden;
-}
-.side-left::before {
-  content: ''; position: absolute; inset: 0;
-  background: repeating-linear-gradient(180deg, transparent, transparent 20px, rgba(225,6,0,0.03) 20px, rgba(225,6,0,0.03) 21px);
-}
-.tl-label {
-  font-family: var(--font-term); font-size: 7px;
-  writing-mode: vertical-rl; transform: rotate(180deg);
-  color: var(--accent); letter-spacing: 0.3em; opacity: 0.7;
-}
-.tl-bar { width: 5px; flex: 1; background: rgba(225,6,0,0.1); border: 1px solid rgba(225,6,0,0.2); position: relative; overflow: hidden; }
-.tl-fill { position: absolute; bottom: 0; left: 0; right: 0; }
-.tl-fill.t { background: linear-gradient(to top, var(--accent), var(--gold)); box-shadow: 0 0 6px var(--accent); animation: tf1 2.8s ease-in-out infinite; }
-.tl-fill.b { background: linear-gradient(to top, var(--arc), #0080ff); box-shadow: 0 0 6px var(--arc); animation: tf2 3.2s ease-in-out infinite; }
-@keyframes tf1 { 0%,100%{ height: 35%; } 50%{ height: 88%; } }
-@keyframes tf2 { 0%,100%{ height: 55%; } 60%{ height: 20%; } }
-.kers-l { font-family: var(--font-term); font-size: 7px; color: var(--gold); letter-spacing: 0.2em; writing-mode: vertical-rl; transform: rotate(180deg); }
-
-/* ── SIDE RIGHT ── */
-.side-right {
-  position: fixed; right: 0; top: 30px; bottom: 0; width: 52px;
-  background: linear-gradient(180deg, #000712, #030510);
-  border-left: 1px solid rgba(0,207,255,0.25); z-index: 400;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 16px 0; gap: 8px;
-}
-.gear-box {
-  width: 36px; height: 36px; border: 2px solid var(--gold);
-  display: flex; align-items: center; justify-content: center;
-  clip-path: polygon(30% 0%,70% 0%,100% 30%,100% 70%,70% 100%,30% 100%,0% 70%,0% 30%);
-  background: rgba(200,151,42,0.1);
-}
-.gear-val {
-  font-family: var(--font-display); font-size: 18px; font-weight: 900;
-  color: var(--gold2); text-shadow: 0 0 12px var(--gold);
-  animation: gearFlicker 5s step-start infinite;
-}
-@keyframes gearFlicker { 0%,88%{ opacity: 1; } 90%{ opacity: 0.2; } 92%{ opacity: 1; } }
-.spd { font-family: var(--font-term); font-size: 8px; color: var(--arc); text-align: center; line-height: 1.5; }
-.jr-boot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 16px; gap: 4px; }
-.jr-dot { width: 5px; height: 5px; background: var(--arc); border-radius: 50%; box-shadow: 0 0 6px var(--arc); animation: jrDot 1.5s ease-in-out infinite; }
-.jr-dot:nth-child(2) { animation-delay: 0.5s; }
-.jr-dot:nth-child(3) { animation-delay: 1s; }
-@keyframes jrDot { 0%,100%{ opacity: 0.3; transform: scale(0.8); } 50%{ opacity: 1; transform: scale(1.2); } }
-
-/* ── NAV ── */
-nav {
-  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
-  display: flex; z-index: 450;
-  background: rgba(3,5,10,0.97); border: 1px solid var(--jarvis);
-  padding: 3px;
-  box-shadow: 0 0 20px rgba(0,207,255,0.12), inset 0 0 20px rgba(0,207,255,0.02);
-}
-.nav-label {
-  font-family: var(--font-term); font-size: 9px; color: var(--arc);
-  padding: 8px 12px; border-right: 1px solid var(--jarvis);
-  display: flex; align-items: center; opacity: 0.5; letter-spacing: 0.1em;
-}
-nav a {
-  font-family: var(--font-term); font-size: 10px; color: var(--muted);
-  text-decoration: none; padding: 7px 13px; letter-spacing: 0.12em;
-  text-transform: uppercase; transition: all 0.2s; position: relative;
-}
-nav a:hover, nav a.active { color: var(--arc); background: rgba(0,207,255,0.07); text-shadow: 0 0 8px var(--arc); }
-nav a.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--arc); box-shadow: 0 0 6px var(--arc); }
-
-/* ── MAIN ── */
-main { padding-left: 72px; padding-right: 72px; max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
-
-/* ── SECTIONS ── */
-section { padding: 80px 0; border-top: 1px solid var(--border); position: relative; }
-.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 0 60px; border-top: none; }
-
-/* ── SECTION HEADER ── */
-.sec-hd { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; flex-wrap: wrap; }
-.sec-num { font-family: var(--font-display); font-size: 10px; color: var(--gold); border: 1px solid var(--gold); padding: 3px 8px; letter-spacing: 0.2em; text-shadow: 0 0 8px var(--gold); box-shadow: 0 0 8px rgba(200,151,42,0.15); }
-.sec-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.sec-title .hl { color: var(--arc); text-shadow: 0 0 10px var(--arc); }
-.sec-line { flex: 1; height: 1px; background: linear-gradient(to right, rgba(0,207,255,0.35), transparent); min-width: 40px; }
-.sec-icon { font-family: var(--font-term); font-size: 9px; color: var(--arc); opacity: 0.45; letter-spacing: 0.1em; }
-
-/* ── JARVIS PANEL ── */
-.jp {
-  background: linear-gradient(135deg, rgba(10,16,32,0.9), rgba(7,12,20,0.95));
-  border: 1px solid var(--jarvis); position: relative; overflow: hidden;
-}
-.jp::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--arc), transparent); opacity: 0.35; }
-.jp::after  { content: ''; position: absolute; top: 4px; right: 4px; width: 12px; height: 12px; border-top: 1px solid var(--arc); border-right: 1px solid var(--arc); opacity: 0.45; }
-.jp.gold::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.jp.gold::after  { border-color: var(--gold); }
-.jp.red  { border-color: rgba(225,6,0,0.35); }
-.jp.red::before  { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
-.jp.red::after   { border-color: var(--accent); }
-.cbl { position: absolute; bottom: 4px; left: 4px; width: 12px; height: 12px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); opacity: 0.45; }
-
-/* ── HERO ── */
-.j-greet { font-family: var(--font-term); font-size: 12px; color: var(--arc); letter-spacing: 0.2em; margin-bottom: 10px; opacity: 0; animation: fadeUp 0.5s 0.2s forwards; text-shadow: 0 0 8px var(--arc); transition: opacity 0.4s; }
-.ps-line  { font-family: var(--font-term); color: var(--gold); font-size: 13px; margin-bottom: 10px; opacity: 0; animation: fadeUp 0.5s 0.5s forwards; }
-.ps-line .ac { color: var(--arc); }
-.hero-name { font-family: var(--font-display); font-size: clamp(52px,9vw,108px); font-weight: 900; line-height: 0.88; letter-spacing: -0.02em; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; position: relative; }
-.hero-name .k { color: var(--arc); text-shadow: 0 0 20px var(--arc); }
-.hero-name .r { color: var(--accent); text-shadow: 0 0 20px var(--accent); }
-.hero-name .ghost { position: absolute; top: 5px; left: 5px; color: transparent; -webkit-text-stroke: 1px rgba(0,207,255,0.1); z-index: -1; }
-.hero-sub { font-family: var(--font-term); font-size: 13px; color: var(--muted); letter-spacing: 0.3em; text-transform: uppercase; margin-top: 18px; opacity: 0; animation: fadeUp 0.5s 1.2s forwards; }
-.hero-sub .dot { color: var(--gold); margin: 0 8px; }
-
-/* ── TERMINAL BIO ── */
-.bio-term { margin-top: 36px; max-width: 680px; opacity: 0; animation: fadeUp 0.6s 1.5s forwards; }
-.bt-hd { background: linear-gradient(90deg, rgba(225,6,0,0.12), rgba(0,207,255,0.07)); border: 1px solid var(--jarvis); border-bottom: none; padding: 7px 16px; display: flex; align-items: center; gap: 10px; }
-.bt-dot { width: 7px; height: 7px; border-radius: 50%; }
-.bt-body { background: rgba(7,12,20,0.97); border: 1px solid var(--jarvis); padding: 18px 20px; }
-.bt-p  { font-family: var(--font-term); font-size: 11px; color: var(--arc); margin-bottom: 10px; opacity: 0.65; }
-.bt-ln { font-family: var(--font-term); font-size: 12px; line-height: 2; color: var(--white); }
-.bt-ln .k { color: var(--arc); }
-.bt-ln .v { color: var(--green); }
-.bt-ln .s { color: var(--gold2); }
-.bt-ln .n { color: var(--accent); }
-.blink { animation: blink 1s step-start infinite; }
-@keyframes blink { 50%{ opacity: 0; } }
-
-/* ── F1 STRIP ── */
-.f1-strip { display: flex; gap: 2px; margin-top: 40px; opacity: 0; animation: fadeUp 0.5s 2s forwards; flex-wrap: wrap; }
-.f1c { background: rgba(10,16,32,0.8); border: 1px solid var(--border); padding: 10px 14px; flex: 1; min-width: 80px; text-align: center; position: relative; overflow: hidden; transition: border-color 0.3s; }
-.f1c:hover { border-color: var(--gold); }
-.f1c::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s; }
-.f1c:hover::after { transform: scaleX(1); }
-.f1c-l { font-family: var(--font-term); font-size: 8px; color: var(--muted); letter-spacing: 0.2em; }
-.f1c-v { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-top: 4px; }
-.f1c-v.re { color: var(--accent); text-shadow: 0 0 8px var(--accent); }
-.f1c-v.bl { color: var(--arc);    text-shadow: 0 0 8px var(--arc); }
-.f1c-v.go { color: var(--gold2);  text-shadow: 0 0 8px var(--gold); }
-
-/* ── PROJECTS ── */
-.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 2px; }
-.proj-card { padding: 26px; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; }
-.proj-card:hover { border-color: var(--arc) !important; }
-.proj-glow { position: absolute; top: -40px; right: -40px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(0,207,255,0.07), transparent 70%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
-.proj-card:hover .proj-glow { opacity: 1; }
-.proj-hd { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-.ptag { font-family: var(--font-term); font-size: 9px; padding: 2px 8px; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid; }
-.ptag.re { color: var(--accent); border-color: var(--accent); background: rgba(225,6,0,0.08); }
-.ptag.bl { color: var(--arc);    border-color: var(--arc);    background: rgba(0,207,255,0.06); }
-.ptag.go { color: var(--gold2);  border-color: var(--gold);   background: rgba(200,151,42,0.07); }
-.ptag.gr { color: var(--green);  border-color: var(--green);  background: rgba(0,255,136,0.06); }
-.proj-yr { font-family: var(--font-term); font-size: 10px; color: var(--muted); }
-.proj-nm { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.05em; }
-.proj-dc { font-family: var(--font-term); font-size: 11px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
-.proj-st { display: flex; flex-wrap: wrap; gap: 5px; }
-.pill { font-family: var(--font-term); font-size: 10px; background: rgba(15,32,64,0.8); color: var(--arc); padding: 2px 8px; border: 1px solid rgba(0,207,255,0.14); letter-spacing: 0.08em; }
-.proj-id { position: absolute; bottom: 10px; right: 12px; font-family: var(--font-term); font-size: 9px; color: var(--border); letter-spacing: 0.1em; transition: color 0.3s; }
-.proj-card:hover .proj-id { color: var(--arc); opacity: 0.6; }
-.proj-link { display: inline-block; margin-top: 12px; font-family: var(--font-term); font-size: 10px; color: var(--arc); border: 1px solid rgba(0,207,255,0.25); padding: 4px 10px; text-decoration: none; letter-spacing: 0.1em; transition: all 0.2s; }
-.proj-link:hover { background: rgba(0,207,255,0.08); border-color: var(--arc); box-shadow: 0 0 8px rgba(0,207,255,0.2); }
-
-/* ── OSS ── */
-.oss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px,1fr)); gap: 16px; }
-.oss-card { padding: 24px 28px; position: relative; overflow: hidden; }
-.oss-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--arc), var(--green)); box-shadow: 0 0 8px var(--arc); }
-.oss-hd  { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.oss-repo{ font-family: var(--font-term); font-size: 10px; color: var(--arc); letter-spacing: 0.15em; }
-.oss-st  { font-family: var(--font-term); font-size: 9px; padding: 2px 8px; border: 1px solid; letter-spacing: 0.12em; }
-.oss-st.m{ color: var(--green);  border-color: var(--green); background: rgba(0,255,136,0.07); }
-.oss-st.o{ color: var(--gold2);  border-color: var(--gold);  background: rgba(200,151,42,0.07); }
-.oss-st.c{ color: var(--muted);  border-color: var(--muted); }
-.oss-nm  { font-family: var(--font-display); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-.oss-dc  { font-family: var(--font-term); font-size: 11px; color: var(--muted); line-height: 1.7; }
-.oss-pr  { font-family: var(--font-term); font-size: 10px; color: var(--gold); margin-top: 10px; }
-.oss-stats { display: flex; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-.oss-stat { font-family: var(--font-term); font-size: 10px; color: var(--muted); }
-.oss-stat span { color: var(--arc); }
-
-/* ── SKILLS ── */
-.sk-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-@media(max-width:768px){ .sk-grid{ grid-template-columns: 1fr; } }
-.sk-group { padding: 22px; }
-.sk-t { font-family: var(--font-term); font-size: 9px; color: var(--gold); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(200,151,42,0.2); text-shadow: 0 0 6px var(--gold); }
-.sk-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(15,32,64,0.5); }
-.sk-nm  { font-family: var(--font-term); font-size: 12px; color: var(--white); }
-.sk-bar { width: 80px; height: 3px; background: var(--border); position: relative; overflow: hidden; }
-.sk-fill{ height: 100%; background: linear-gradient(to right, var(--arc), var(--arc2)); box-shadow: 0 0 6px var(--arc); transition: width 1.8s ease; }
-
-/* ── EXPERIENCE ── */
-.exp-list { display: flex; flex-direction: column; gap: 2px; }
-.exp-item { padding: 24px 28px; display: grid; grid-template-columns: 200px 1fr; gap: 28px; position: relative; overflow: hidden; transition: border-color 0.3s; }
-@media(max-width:700px){ .exp-item{ grid-template-columns: 1fr; } }
-.exp-item:hover { border-color: var(--gold) !important; }
-.exp-item::after { content: attr(data-lap); position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-size: 56px; font-weight: 900; color: rgba(15,32,64,0.5); letter-spacing: -0.05em; transition: color 0.3s; }
-.exp-item:hover::after { color: rgba(200,151,42,0.12); }
-.exp-co   { font-family: var(--font-term); font-size: 10px; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; }
-.exp-per  { font-family: var(--font-term); font-size: 10px; color: var(--muted); margin-top: 4px; }
-.exp-role { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.03em; }
-.exp-dc   { font-family: var(--font-term); font-size: 11px; color: var(--muted); line-height: 1.8; }
-.exp-dc .hl { color: var(--arc); }
-.exp-dc .gl { color: var(--gold2); }
-
-/* ── EDUCATION ── */
-.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media(max-width:768px){ .edu-grid{ grid-template-columns: 1fr; } }
-.edu-card { padding: 28px; position: relative; overflow: hidden; }
-.edu-icon { font-family: var(--font-display); font-size: 32px; font-weight: 900; color: rgba(0,207,255,0.07); position: absolute; top: 16px; right: 20px; letter-spacing: -0.05em; }
-.edu-sch  { font-family: var(--font-term); font-size: 10px; color: var(--arc); letter-spacing: 0.2em; margin-bottom: 6px; }
-.edu-deg  { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-bottom: 8px; }
-.edu-per  { font-family: var(--font-term); font-size: 10px; color: var(--muted); margin-bottom: 14px; }
-.edu-courses { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.edu-c    { font-family: var(--font-term); font-size: 10px; color: var(--gold2); background: rgba(200,151,42,0.07); border: 1px solid rgba(200,151,42,0.2); padding: 2px 8px; letter-spacing: 0.08em; }
-.edu-note { font-family: var(--font-term); font-size: 11px; color: var(--muted); line-height: 1.7; }
-.edu-note .hl { color: var(--arc); }
-.clubs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
-.club  { font-family: var(--font-term); font-size: 9px; background: rgba(0,207,255,0.05); border: 1px solid rgba(0,207,255,0.15); color: var(--arc); padding: 4px 10px; letter-spacing: 0.12em; }
-
-/* ── CONTACT ── */
-.ct-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media(max-width:768px){ .ct-grid{ grid-template-columns: 1fr; } }
-.ct-panel { padding: 24px; }
-.ct-title { font-family: var(--font-term); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
-.live   { animation: blink 2s step-start infinite; }
-.c-link { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); text-decoration: none; transition: all 0.2s; }
-.c-link:hover .c-lbl { color: var(--arc); text-shadow: 0 0 6px var(--arc); }
-.c-ico  { font-family: var(--font-term); font-size: 10px; color: var(--gold); width: 82px; letter-spacing: 0.1em; }
-.c-lbl  { font-family: var(--font-term); font-size: 12px; color: var(--white); transition: color 0.2s; }
-
-/* ── FOOTER ── */
-footer { padding: 36px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ft { font-family: var(--font-term); font-size: 11px; color: var(--muted); }
-.fv { font-family: var(--font-display); font-size: 11px; color: var(--gold); letter-spacing: 0.2em; }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp { from{ opacity: 0; transform: translateY(14px); } to{ opacity: 1; transform: translateY(0); } }
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(--arc)); }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krrish Lala</title>
+<meta name="description" content="Krrish Lala, Computer Engineering at the University of Waterloo. Quantum key distribution simulation, GPU signal processing, analog chip design and AI systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research profile read by recruiters and professors
+   IDEA the faculty / lab homepage: a printed CV page, set like a good journal
+   PICTURE a true-time-scale record of every role, Jun 2025 to now, overlaps visible
+   COLOUR pure white, near-black ink, one cobalt for what is current
+   TYPE Newsreader display + Inter text
+   LAYOUT laptop: name and intro left, contact and "now" right, timeline full width beneath; phone: stacked in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#111214,#ecebe8);--mute:light-dark(#5d6168,#9a9da3);--rule:light-dark(#e4e4e2,#26282d);--soft:light-dark(#f4f4f2,#17191d);--acc:light-dark(#1f3bff,#8a98ff);--accsoft:light-dark(#e6e9ff,#1c2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--acc);text-decoration-color:currentColor}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;padding-block:20px 0}
+nav b{font-weight:600}
+nav div{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+h1{font:500 clamp(48px,7vw,84px)/1 Newsreader,Georgia,serif;letter-spacing:-.025em;margin:0 0 20px}
+.lede{font-size:clamp(18px,1.6vw,20px);line-height:1.5;max-width:34em;margin:0}
+.side{font-size:15px;border-top:1px solid var(--ink);padding-top:14px}
+.side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.side dt{color:var(--mute)}
+.side dd{margin:0;overflow-wrap:anywhere}
+.now{margin-top:18px;background:var(--accsoft);padding:14px 16px;border-radius:4px}
+.now span{color:var(--acc);font-weight:600}
+h2{font:500 clamp(28px,3vw,36px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:40em}
+.tl{border-top:1px solid var(--ink);padding-top:10px}
+.axis{position:relative;height:22px;margin-left:var(--lab);font-size:13px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;height:46px;border-bottom:1px solid var(--rule)}
+.row .n{font-size:14px;padding-right:12px;line-height:1.25}
+.row .n small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:100%;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--m) - 1px),var(--rule) calc(var(--m) - 1px) var(--m))}
+.bar{position:absolute;top:13px;height:20px;background:var(--ink);border-radius:2px}
+.bar.cur{background:var(--acc)}
+.bar.cur::after{content:"";position:absolute;right:-1px;top:-4px;bottom:-4px;width:2px;background:var(--acc)}
+.today{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--acc)}
+.tl{--lab:240px;position:relative}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,4vw,56px);padding-block:28px;border-top:1px solid var(--rule)}
+.job:first-of-type{border-top:1px solid var(--ink)}
+.when{font-size:14px;color:var(--mute)}
+.when b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.org{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.mark{width:36px;height:36px;border-radius:6px;flex:none;display:grid;place-items:center;border:1px solid var(--rule);background:#fff;overflow:hidden;font:600 13px Inter;color:#111}
+.mark img{width:26px;height:26px}
+.mark img.full{width:100%;height:100%}
+.job h3{font:500 22px/1.25 Newsreader,Georgia,serif;margin:0}
+.job .co{color:var(--mute);font-size:15px}
+.job ul{margin:12px 0 0;padding-left:18px;max-width:46em}
+.job li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:13px;background:var(--soft);padding:2px 9px;border-radius:3px;white-space:nowrap}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);border-top:1px solid var(--ink)}
+.p{padding-block:24px;border-bottom:1px solid var(--rule)}
+.p h3{font:500 22px/1.25 Newsreader,Georgia,serif;margin:0 0 4px}
+.p .k{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:8px}
+.p p{margin:0;color:var(--ink)}
+.idx{width:100%;border-collapse:collapse;font-size:15px;margin-top:32px}
+.idx th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
+.idx td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.idx td:first-child{font-family:Newsreader,Georgia,serif;font-size:18px;white-space:nowrap}
+.idx td:last-child{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);border-top:1px solid var(--ink);padding-top:18px}
+.cols h3{font:600 15px Inter;margin:0 0 8px}
+.cols p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer h2{margin:0}
+footer .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.top{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:10px}.feat{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.tl{--lab:150px}}
+@media(max-width:600px){.tl{--lab:112px}.row .n small{display:none}.idx thead{display:none}.idx tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.idx td{border:0;padding:2px 0}.idx td:first-child{white-space:normal}}
+</style>
 </head>
 <body>
 
-<div class="hex-bg"></div>
-<div id="cursor"></div>
-<div id="cursor-dot"></div>
-
-<!-- ── STATUS BAR ── -->
-<div class="statusbar">
-  <div class="sb-l">
-    <span><div class="arc-mini" style="display:inline-block"></div><span style="color:var(--arc)">JARVIS v3.0</span></span>
-    <span class="sb-tag">KRRISH LALA</span>
-    <span id="ps-time" style="color:var(--muted)">00:00:00</span>
-  </div>
-  <div class="sb-r">
-    <span style="color:var(--gold);font-size:10px">ARC REACTOR: <span id="pwr" style="color:var(--arc)">99.7%</span></span>
-    <span class="sb-tag b">UW CE</span>
-    <span style="color:var(--accent)">P1 // ROGERS Communications </span>
-    <span class="sb-tag" style="background:rgba(0,255,136,0.1);border-color:rgba(0,255,136,0.3);color:var(--green)">NVIDIA AERIAL</span>
-  </div>
+<div class="band" style="padding-block:0">
+  <nav class="wrap"><b>Krrish Lala</b><div><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 </div>
 
-<!-- ── SIDE PANELS ── -->
-<div class="side-left">
-  <div class="tl-label">THROTTLE</div>
-  <div class="tl-bar"><div class="tl-fill t"></div></div>
-  <div class="kers-l">KERS</div>
-  <div class="tl-bar"><div class="tl-fill b"></div></div>
-</div>
-
-<div class="side-right">
-  <div class="gear-box"><div class="gear-val" id="gear">7</div></div>
-  <div class="spd" id="spd">287<br>KM/H</div>
-  <div class="jr-boot">
-    <div class="jr-dot"></div>
-    <div class="jr-dot"></div>
-    <div class="jr-dot"></div>
-  </div>
-</div>
-
-<!-- ── NAV ── -->
-<nav>
-  <span class="nav-label">JARVIS //</span>
-  <a href="#hero" class="active">HOME</a>
-  <a href="#contact">CONTACT</a>
-  <a href="#projects">PROJECTS</a>
-  <a href="#oss">OSS</a>
-  <a href="#skills">SKILLS</a>
-  <a href="#experience">EXP</a>
-  <a href="#education">EDU</a>
-</nav>
-
-<main>
-
-  <!-- ═══ HERO ═══ -->
-  <div class="hero" id="hero">
-    <div class="j-greet" id="jgreet">◈ GOOD MORNING. INITIALIZING INTERFACE...</div>
-    <div class="ps-line">PS C:\Stark\<span class="ac">krrish-l</span>\portfolio> <span style="color:var(--gold)">Invoke-Identity</span></div>
-
-    <h1 class="hero-name">
-      <span class="ghost" aria-hidden="true">KRRISH</span>
-      <span class="k">K</span><span class="r">R</span>RISH
-    </h1>
-
-    <p class="hero-sub">
-      ML ENGINEER<span class="dot">◆</span>ECE @ WATERLOO<span class="dot">◆</span>AI BUILDER<span class="dot">◆</span>F1 · BARCA
-    </p>
-
-    <div class="bio-term">
-      <div class="bt-hd">
-        <div class="bt-dot" style="background:#ff5f57"></div>
-        <div class="bt-dot" style="background:var(--gold)"></div>
-        <div class="bt-dot" style="background:var(--arc)"></div>
-        <span style="font-family:var(--font-term);font-size:10px;color:var(--muted);margin-left:8px;letter-spacing:0.15em">JARVIS // IDENTITY MODULE</span>
-      </div>
-      <div class="bt-body">
-        <div class="bt-p">PS C:\Stark\krrish-l> Get-Stark-Identity | Format-List</div>
-        <div class="bt-ln"><span class="k">Name          </span>: <span class="s">"Krrish Lala"</span></div>
-        <div class="bt-ln"><span class="k">University    </span>: <span class="s">"University of Waterloo"</span></div>
-        <div class="bt-ln"><span class="k">Program       </span>: <span class="s">"Computer Engineering"</span></div>
-        <div class="bt-ln"><span class="k">CurrentRole   </span>: <span class="s">"MLE Intern @ Rogers Communications"</span></div>
-        <div class="bt-ln"><span class="k">Passions      </span>: <span class="v">@</span>(<span class="s">"AI/ML"</span>, <span class="s">"FPGA"</span>, <span class="s">"F1"</span>, <span class="s">"OSS"</span>, <span class="s">"Barcelona"</span>)</div>
-        <div class="bt-ln"><span class="k">Credential    </span>: <span class="s">"NVIDIA Aerial 6G Developer"</span> <span style="color:var(--green)">✓ Verified</span></div>
-        <div class="bt-ln"><span class="k">SuitStatus    </span>: <span class="v">$ArcReactor</span>.<span class="n">IsOnline</span> <span style="color:var(--green)">= $true</span> <span class="blink">█</span></div>
-      </div>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Krrish Lala</h1>
+      <p class="lede">Computer Engineering student at the University of Waterloo. I work where software meets hardware: quantum key distribution simulation, GPU signal processing, analog chip design, and the AI systems in between.</p>
     </div>
+    <aside class="side">
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:k2lala@uwaterloo.ca">k2lala@uwaterloo.ca</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/l-krrish">l-krrish</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/krrish-lala">krrish-lala</a></dd>
+        <dt>Based</dt><dd>Waterloo, Ontario</dd>
+      </dl>
+      <div class="now"><span>Now</span> · QEYSSat Simulator Development at the Institute for Quantum Computing, optimizing secret key rates for a satellite QKD mission.</div>
+    </aside>
+  </div>
+</header>
 
-    <div class="f1-strip">
-      <div class="f1c"><div class="f1c-l">TEAM</div><div class="f1c-v re" style="font-size:11px">ROGERS AI</div></div>
-      <div class="f1c"><div class="f1c-l">STACK</div><div class="f1c-v bl" style="font-size:11px">PYTHON</div></div>
-      <div class="f1c"><div class="f1c-l">CLOUD</div><div class="f1c-v">AZURE</div></div>
-      <div class="f1c"><div class="f1c-l">TYRES</div><div class="f1c-v go">SOFT</div></div>
-      <div class="f1c"><div class="f1c-l">SUIT</div><div class="f1c-v bl" style="font-size:11px">MARK L</div></div>
-      <div class="f1c"><div class="f1c-l">SECTOR</div><div class="f1c-v re">1A ✓</div></div>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Four roles in eighteen months, across quantum research, enterprise AI, chip design and production backends.</p>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="sub">Shipped to open source, deployed, or built end to end.</p>
+    <div class="feat" id="feat"></div>
+    <div class="scroll"><table class="idx"><thead><tr><th>Also built</th><th>What it does</th><th>Stack</th></tr></thead><tbody id="idx"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="sub">AI has held my attention since middle school; lately it pulls me down the stack, toward kernels, FPGAs and silicon.</p>
+    <div class="cols">
+      <div><h3>Languages</h3><p>C++, C, Python, Rust, CUDA, Verilog, Java, TypeScript, MATLAB, C#, SQL</p></div>
+      <div><h3>Systems and tools</h3><p>PyTorch, LangGraph, Azure OpenAI, Amazon Bedrock, Databricks, Snowflake, Flask, Spring Boot, Next.js, Docker, HPC clusters, XSchem, ngspice, Quartus</p></div>
+      <div><h3>Elsewhere</h3><p>Youngest member of the UAE International Mathematical Olympiad team, selected in eighth grade. Rated chess player.</p></div>
     </div>
   </div>
+</section>
 
-  <!-- ═══ CONTACT ═══ -->
-  <section id="contact">
-    <div class="sec-hd reveal">
-      <div class="sec-num">01</div>
-      <h2 class="sec-title">OPEN <span class="hl">COMMS</span></h2>
-      <div class="sec-line"></div>
-      <div class="sec-icon">// CONTACT</div>
-    </div>
-    <div class="ct-grid">
+<footer class="band wrap" id="contact" style="max-width:none">
+  <div><h2>Let's talk.</h2><p class="sub" style="margin:6px 0 0">Open to Summer 2027 internships in systems, GPU and hardware-adjacent software.</p></div>
+  <div class="links"><a href="mailto:k2lala@uwaterloo.ca">k2lala@uwaterloo.ca</a><a href="https://github.com/l-krrish">GitHub</a><a href="https://linkedin.com/in/krrish-lala">LinkedIn</a></div>
+</footer>
 
-      <div class="ct-panel jp reveal">
-        <div class="cbl"></div>
-        <div class="ct-title"><span class="live" style="color:var(--green)">●</span><span style="color:var(--arc)">CHANNELS ONLINE</span></div>
-        <a href="/cdn-cgi/l/email-protection#254e174944494465505244514057494a4a0b4644" class="c-link"><span class="c-ico">[EMAIL]</span><span class="c-lbl"><span class="__cf_email__" data-cfemail="b3d881dfd2dfd2f3c6c4d2c7d6c1dfdcdc9dd0d2">k2lala@uwaterloo.ca</span></span></a>
-        <a href="https://github.com/l-krrish" target="_blank" class="c-link"><span class="c-ico">[GITHUB]</span><span class="c-lbl">github.com/l-krrish</span></a>
-        <a href="https://linkedin.com/in/krrish-lala" target="_blank" class="c-link"><span class="c-ico">[LINKEDIN]</span><span class="c-lbl">/in/krrish-lala</span></a>
-        <a href="https://krrishlala.substack.com/" target="_blank" class="c-link"><span class="c-ico">[SUBSTACK]</span><span class="c-lbl">krrishlala.substack.com</span></a>
-      </div>
-
-      <div class="ct-panel jp red reveal">
-        <div class="cbl"></div>
-        <div class="ct-title"><span class="live" style="color:var(--accent)">●</span><span style="color:var(--accent)">SEEKING DEPLOYMENT</span></div>
-        <div style="font-family:var(--font-term);font-size:12px;line-height:2.2;color:var(--muted);margin-top:8px;">
-          <div>→ <span style="color:var(--white)">Co-op / Internship</span> — <span style="color:var(--arc)">Fall 2026</span></div>
-          <div>→ <span style="color:var(--white)">ML / AI Engineering</span> roles</div>
-          <div>→ <span style="color:var(--white)">Systems + Embedded</span> opportunities</div>
-          <div>→ <span style="color:var(--white)">Open Source</span> collaborations</div>
-        </div>
-        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-family:var(--font-term);font-size:11px;">
-          <div><span style="color:var(--green)">SUIT.STATUS = </span><span style="color:var(--arc)">"READY_FOR_DEPLOYMENT"</span></div>
-          <div><span style="color:var(--muted)">LOCATION = </span><span style="color:var(--white)">Waterloo, ON, CA</span></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-  <!-- ═══ PROJECTS ═══ -->
-  <section id="projects">
-    <div class="sec-hd reveal">
-      <div class="sec-num">02</div>
-      <h2 class="sec-title">SUIT <span class="hl">UPGRADES</span></h2>
-      <div class="sec-line"></div>
-      <div class="sec-icon">// PROJECTS</div>
-    </div>
-    <div class="proj-grid">
-
-      <div class="proj-card jp reveal">
-        <div class="cbl"></div><div class="proj-glow"></div>
-        <div class="proj-hd"><div class="ptag gr">CUDA · 6G</div><div class="proj-yr">2025</div></div>
-        <div class="proj-nm">GPU SIGNAL PROCESSING MODULE</div>
-        <div class="proj-dc">Custom real-time signal processing module built inside NVIDIA's open-source Aerial Framework — the stack powering AI-native 6G base stations. Implemented a GPU-accelerated <span style="color:var(--arc)">ScaleModule</span> applying element-wise scaling across float tensors at microsecond latency, with CUDA graph integration, stream-mode execution, and production memory management.</div>
-        <div class="proj-st"><span class="pill">C++20</span><span class="pill">CUDA</span><span class="pill">CMake</span><span class="pill">NVIDIA Aerial</span><span class="pill">6G</span></div>
-        <a href="https://github.com/l-krrish/aerial-framework" target="_blank" class="proj-link">→ VIEW ON GITHUB</a>
-        <div class="proj-id">PROJ-001 // AERIAL · 6G</div>
-      </div>
-
-      <div class="proj-card jp reveal">
-        <div class="cbl"></div><div class="proj-glow"></div>
-        <div class="proj-hd"><div class="ptag re">SYSTEMS · OS</div><div class="proj-yr">2025</div></div>
-        <div class="proj-nm">BARE-METAL ARM OS</div>
-        <div class="proj-dc">Bare-metal operating system for Raspberry Pi following the Baking Pi tutorial series. Built from scratch in ARMv6 assembly — GPIO, framebuffer graphics, UART, and interrupt handling with no OS abstractions.</div>
-        <div class="proj-st"><span class="pill">ARM Assembly</span><span class="pill">ARMv6</span><span class="pill">Raspberry Pi</span><span class="pill">Bare-Metal</span></div>
-        <a href="https://github.com/l-krrish/baking-pi" target="_blank" class="proj-link">→ VIEW ON GITHUB</a>
-        <div class="proj-id">PROJ-002 // BARE-METAL · ARM</div>
-      </div>
-
-      <div class="proj-card jp reveal">
-        <div class="cbl"></div><div class="proj-glow"></div>
-        <div class="proj-hd"><div class="ptag go">HARDWARE</div><div class="proj-yr">2024</div></div>
-        <div class="proj-nm">RAY-SPHERE FPGA ENGINE</div>
-        <div class="proj-dc">Ray-sphere intersection engine on DE1-SoC FPGA. 3-stage pipeline with Q10.6 fixed-point arithmetic achieving ~30× CPU speedup. Built at IC Hacks hackathon — Junior Division.</div>
-        <div class="proj-st"><span class="pill">Verilog</span><span class="pill">DE1-SoC</span><span class="pill">Fixed-Point</span><span class="pill">FPGA</span></div>
-        <a href="https://github.com/l-krrish/FPGA-IEEE-HACKATHON" target="_blank" class="proj-link">→ VIEW ON GITHUB</a>
-        <div class="proj-id">PROJ-003 // 30× SPEEDUP</div>
-      </div>
-
-      <div class="proj-card jp red reveal">
-        <div class="cbl"></div><div class="proj-glow"></div>
-        <div class="proj-hd"><div class="ptag re">EMBEDDED · AI</div><div class="proj-yr">2024</div></div>
-        <div class="proj-nm">AURA THERAPY BOT</div>
-        <div class="proj-dc">Arduino + Azure OpenAI for delirium patients at Grand River Hospital. DSP audio pipeline with real-time LLM integration for patient engagement and support.</div>
-        <div class="proj-st"><span class="pill">Arduino</span><span class="pill">Azure OpenAI</span><span class="pill">DSP</span><span class="pill">C++</span></div>
-        <a href="https://github.com/l-krrish/AURA" target="_blank" class="proj-link">→ VIEW ON GITHUB</a>
-        <div class="proj-id">PROJ-004 // ECE 198 · GRH</div>
-      </div>
-
-      <div class="proj-card jp reveal">
-        <div class="cbl"></div><div class="proj-glow"></div>
-        <div class="proj-hd"><div class="ptag bl">IC DESIGN</div><div class="proj-yr">2025</div></div>
-        <div class="proj-nm">5T OP-AMP (SKY130A)</div>
-        <div class="proj-dc">Five-transistor op-amp in XSchem using SkyWater Sky130A PDK as part of UW ASIC team analog onboarding. Targeting TinyTapeout chip fabrication.</div>
-        <div class="proj-st"><span class="pill">XSchem</span><span class="pill">Sky130A</span><span class="pill">Analog CMOS</span><span class="pill">ngspice</span></div>
-        <div class="proj-id">PROJ-005 // UW ASIC</div>
-      </div>
-
-      <div class="proj-card jp reveal">
-        <div class="cbl"></div><div class="proj-glow"></div>
-        <div class="proj-hd"><div class="ptag go">CHATBOT</div><div class="proj-yr">2024</div></div>
-        <div class="proj-nm">MOGRA ASSIST</div>
-        <div class="proj-dc">Multi-turn conversational chatbot powered by Gemini API with Flask backend. Context-aware responses with custom system prompting and session management.</div>
-        <div class="proj-st"><span class="pill">Gemini API</span><span class="pill">Flask</span><span class="pill">Python</span><span class="pill">HTML/CSS</span></div>
-        <div class="proj-id">PROJ-006 // CHATBOT</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══ OPEN SOURCE ═══ -->
-  <section id="oss">
-    <div class="sec-hd reveal">
-      <div class="sec-num">03</div>
-      <h2 class="sec-title">OPEN <span class="hl">SOURCE</span></h2>
-      <div class="sec-line"></div>
-      <div class="sec-icon">// CONTRIBUTIONS</div>
-    </div>
-    <div class="oss-grid">
-
-      <div class="oss-card jp reveal">
-        <div class="cbl"></div>
-        <div class="oss-hd">
-          <div class="oss-repo">NVIDIA / DYNAMO</div>
-          <div class="oss-st m">✓ MERGED</div>
-        </div>
-        <div class="oss-nm">Benchmarking Script Bug Fix</div>
-        <div class="oss-dc">Fixed a regression in the benchmarking script for NVIDIA's Dynamo LLM inference platform. Bug caused incorrect throughput measurements under high-load scenarios, affecting performance profiling accuracy.</div>
-        <div class="oss-pr">→ PR #5856 · python · inference</div>
-        <a href="https://github.com/l-krrish/dynamo/tree/fix/perf-script-directory-structure" target="_blank" class="proj-link" style="margin-top:10px;">→ VIEW ON GITHUB</a>
-        <div class="oss-stats">
-          <div class="oss-stat">PLATFORM: <span>LLM Inference</span></div>
-          <div class="oss-stat">LANG: <span>Python</span></div>
-          <div class="oss-stat">IMPACT: <span>High</span></div>
-        </div>
-      </div>
-
-      <div class="oss-card jp reveal">
-        <div class="cbl"></div>
-        <div class="oss-hd">
-          <div class="oss-repo">GOOGLE-CLOUD / PYTHON-LOGGING</div>
-          <div class="oss-st c">⊘ CLOSED</div>
-        </div>
-        <div class="oss-nm">Python Logging SDK Sample</div>
-        <div class="oss-dc">Contributed a code sample to Google Cloud's python-logging SDK demonstrating structured log emission with metadata. PR closed as duplicate — contribution independently validated the approach.</div>
-        <div class="oss-pr">→ PR #1079 · python · cloud-logging</div>
-        <a href="https://github.com/l-krrish/python-logging/tree/issue-15427-list-logs-sample" target="_blank" class="proj-link" style="margin-top:10px;">→ VIEW ON GITHUB</a>
-        <div class="oss-stats">
-          <div class="oss-stat">PLATFORM: <span>Google Cloud</span></div>
-          <div class="oss-stat">LANG: <span>Python</span></div>
-        </div>
-      </div>
-
-      <div class="oss-card jp reveal">
-        <div class="cbl"></div>
-        <div class="oss-hd">
-          <div class="oss-repo">FIREBASE / ADMIN-PYTHON-SDK</div>
-          <div class="oss-st o">◎ IN PROGRESS</div>
-        </div>
-        <div class="oss-nm">Remote Config Implementation</div>
-        <div class="oss-dc">Working on Remote Config feature for the Firebase Admin Python SDK — adds server-side programmatic access to Remote Config, enabling dynamic config updates from Python backends.</div>
-        <div class="oss-pr">→ Remote Config module · firebase-admin</div>
-        <div class="oss-stats">
-          <div class="oss-stat">PLATFORM: <span>Firebase</span></div>
-          <div class="oss-stat">LANG: <span>Python</span></div>
-          <div class="oss-stat">STATUS: <span style="color:var(--gold2)">Active</span></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="reveal" style="margin-top:16px;">
-      <div class="jp gold" style="padding:20px 28px;display:flex;gap:40px;flex-wrap:wrap;align-items:center;">
-        <div class="cbl"></div>
-        <div>
-          <div style="font-family:var(--font-term);font-size:9px;color:var(--muted);letter-spacing:0.2em">TOTAL PRs</div>
-          <div style="font-family:var(--font-display);font-size:28px;font-weight:900;color:var(--arc);text-shadow:0 0 12px var(--arc)">3</div>
-        </div>
-        <div>
-          <div style="font-family:var(--font-term);font-size:9px;color:var(--muted);letter-spacing:0.2em">MERGED</div>
-          <div style="font-family:var(--font-display);font-size:28px;font-weight:900;color:var(--green);text-shadow:0 0 12px var(--green)">1</div>
-        </div>
-        <div>
-          <div style="font-family:var(--font-term);font-size:9px;color:var(--muted);letter-spacing:0.2em">ORGS</div>
-          <div style="font-family:var(--font-display);font-size:28px;font-weight:900;color:var(--gold2);text-shadow:0 0 12px var(--gold)">3</div>
-        </div>
-        <div style="flex:1;min-width:200px;">
-          <div style="font-family:var(--font-term);font-size:9px;color:var(--muted);letter-spacing:0.2em;margin-bottom:8px">ORGS CONTRIBUTED TO</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <span class="pill" style="color:var(--green);border-color:rgba(0,255,136,0.25)">NVIDIA</span>
-            <span class="pill">Google Cloud</span>
-            <span class="pill" style="color:var(--gold2);border-color:rgba(200,151,42,0.25)">Firebase</span>
-          </div>
-        </div>
-        <div>
-          <div style="font-family:var(--font-term);font-size:9px;color:var(--muted);letter-spacing:0.2em;margin-bottom:6px">CREDENTIAL</div>
-          <div style="font-family:var(--font-term);font-size:10px;color:var(--green);border:1px solid rgba(0,255,136,0.3);background:rgba(0,255,136,0.07);padding:4px 10px;letter-spacing:0.1em;white-space:nowrap;">✓ NVIDIA AERIAL // 6G DEV</div>
-        </div>
-        <div>
-          <div style="font-family:var(--font-term);font-size:9px;color:var(--muted);letter-spacing:0.2em;margin-bottom:4px">GITHUB</div>
-          <a href="https://github.com/l-krrish" target="_blank" style="font-family:var(--font-term);font-size:13px;color:var(--arc);text-decoration:none;text-shadow:0 0 6px var(--arc)">l-krrish →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ SKILLS ═══ -->
-  <section id="skills">
-    <div class="sec-hd reveal">
-      <div class="sec-num">04</div>
-      <h2 class="sec-title">TECH <span class="hl">STACK</span></h2>
-      <div class="sec-line"></div>
-      <div class="sec-icon">// CAPABILITIES</div>
-    </div>
-    <div class="sk-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));">
-
-      <div class="sk-group jp reveal">
-        <div class="cbl"></div>
-        <div class="sk-t">// LANGUAGES</div>
-        <div class="sk-row"><span class="sk-nm">Python</span><div class="sk-bar"><div class="sk-fill" data-w="93"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">C / C++</span><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Rust</span><div class="sk-bar"><div class="sk-fill" data-w="62"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Java</span><div class="sk-bar"><div class="sk-fill" data-w="72"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">JavaScript / TypeScript</span><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Assembly (ARM / x86)</span><div class="sk-bar"><div class="sk-fill" data-w="58"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">SQL / HTML / CSS</span><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
-      </div>
-
-      <div class="sk-group jp reveal">
-        <div class="cbl"></div>
-        <div class="sk-t">// FRAMEWORKS & TOOLS</div>
-        <div class="sk-row"><span class="sk-nm">Next.js / React / Node.js</span><div class="sk-bar"><div class="sk-fill" data-w="74"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Flask / SpringBoot</span><div class="sk-bar"><div class="sk-fill" data-w="72"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">PostgreSQL / MySQL</span><div class="sk-bar"><div class="sk-fill" data-w="76"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Snowflake / Snowpark</span><div class="sk-bar"><div class="sk-fill" data-w="78"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Git / GitHub Actions</span><div class="sk-bar"><div class="sk-fill" data-w="86"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Verilog / FPGA</span><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">XSchem / Sky130A</span><div class="sk-bar"><div class="sk-fill" data-w="58"></div></div></div>
-      </div>
-
-      <div class="sk-group jp reveal">
-        <div class="cbl"></div>
-        <div class="sk-t">// AI & APIs</div>
-        <div class="sk-row"><span class="sk-nm">RAG / Embeddings</span><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Azure OpenAI / Copilot</span><div class="sk-bar"><div class="sk-fill" data-w="87"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">LangChain</span><div class="sk-bar"><div class="sk-fill" data-w="78"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Gemini API / RESTful</span><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">HuggingFace (Flan-T5)</span><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">LLM Fine-tuning</span><div class="sk-bar"><div class="sk-fill" data-w="65"></div></div></div>
-      </div>
-
-      <div class="sk-group jp reveal">
-        <div class="cbl"></div>
-        <div class="sk-t">// CLOUD & LIBRARIES</div>
-        <div class="sk-row"><span class="sk-nm">Azure / Power Platform</span><div class="sk-bar"><div class="sk-fill" data-w="83"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">AWS</span><div class="sk-bar"><div class="sk-fill" data-w="65"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Google Cloud Platform</span><div class="sk-bar"><div class="sk-fill" data-w="68"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">PyTorch / TensorFlow</span><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Pandas / NumPy</span><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
-        <div class="sk-row"><span class="sk-nm">Matplotlib</span><div class="sk-bar"><div class="sk-fill" data-w="78"></div></div></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══ EXPERIENCE ═══ -->
-  <section id="experience">
-    <div class="sec-hd reveal">
-      <div class="sec-num">05</div>
-      <h2 class="sec-title">MISSION <span class="hl">LOG</span></h2>
-      <div class="sec-line"></div>
-      <div class="sec-icon">// EXPERIENCE</div>
-    </div>
-    <div class="exp-list">
-
-      <div class="exp-item jp red reveal" data-lap="01">
-        <div class="cbl"></div>
-        <div>
-          <div class="exp-co">Rogers Communications</div>
-          <div class="exp-per">Jan 2026 – Present · Toronto, ON</div>
-        </div>
-        <div>
-          <div class="exp-role">ML Engineer / AI Intern</div>
-          <div class="exp-dc">Building production-ready AI on the <span class="hl">AI Strategy & Innovation</span> team across Customer Care, Network Ops, HR, Sales & Retail. Architected <span class="hl">RAG-based HLD auto-filler</span> with Snowflake vector store + GPT-4o embeddings. Built <span class="gl">Copilot Studio + Power Automate</span> frontend. Full Azure OpenAI and Microsoft 365 ecosystem access.</div>
-        </div>
-      </div>
-
-      <div class="exp-item jp reveal" data-lap="02">
-        <div class="cbl"></div>
-        <div>
-          <div class="exp-co">BMS Solutions</div>
-          <div class="exp-per">Summer 2025 · Dubai, UAE</div>
-        </div>
-        <div>
-          <div class="exp-role">Software Development Intern</div>
-          <div class="exp-dc">Developed internal tooling and customer-facing software. Contributed to <span class="hl">full-stack development</span> in a fast-paced consultancy, shipping production features across multiple client projects.</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══ EDUCATION ═══ -->
-  <section id="education">
-    <div class="sec-hd reveal">
-      <div class="sec-num">06</div>
-      <h2 class="sec-title">STARK <span class="hl">ACADEMY</span></h2>
-      <div class="sec-line"></div>
-      <div class="sec-icon">// EDUCATION</div>
-    </div>
-    <div class="edu-grid">
-
-      <div class="edu-card jp gold reveal">
-        <div class="cbl"></div>
-        <div class="edu-icon">UW</div>
-        <div class="edu-sch">UNIVERSITY OF WATERLOO</div>
-        <div class="edu-deg">BASc — Computer Engineering</div>
-        <div class="edu-per">Sept 2025 – Apr 2030 (expected)</div>
-        <div class="edu-courses">
-          <span class="edu-c">ECE 150 C++</span>
-          <span class="edu-c">ECE 105 Physics</span>
-          <span class="edu-c">ECE 198 Project</span>
-          <span class="edu-c">MATH 115</span>
-          <span class="edu-c">MATH 117</span>
-        </div>
-        <div class="edu-note">Co-op program with <span class="hl">6 work terms</span>. 1A completed. Currently on first co-op at Rogers Communications — AI Strategy & Innovation.</div>
-        <div class="clubs">
-          <span class="club">UW ASIC TEAM</span>
-          <span class="club">ANALOG IC</span>
-          <span class="club">CO-OP</span>
-        </div>
-      </div>
-
-      <div class="edu-card jp reveal">
-        <div class="cbl"></div>
-        <div style="height:100%">
-          <div class="edu-sch" style="color:var(--gold)">CURRENT STATUS</div>
-          <div class="edu-deg" style="margin-bottom:10px">1A Complete ✓</div>
-          <div style="font-family:var(--font-term);font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:18px;">
-            First term of Computer Engineering successfully completed. Currently on co-op at <span style="color:var(--arc)">Rogers Communications</span> — AI Strategy & Innovation team.
-          </div>
-          <div style="padding-top:14px;border-top:1px solid var(--border);">
-            <div class="edu-sch" style="margin-bottom:14px;color:var(--arc)">EXTRACURRICULAR</div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <a href="https://krrishlala.substack.com/" target="_blank" style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:8px 12px;background:rgba(200,151,42,0.06);border:1px solid rgba(200,151,42,0.2);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='rgba(200,151,42,0.2)'">
-                <span style="font-family:var(--font-term);font-size:10px;color:var(--gold);letter-spacing:0.15em;width:60px">SUBSTACK</span>
-                <span style="font-family:var(--font-term);font-size:11px;color:var(--white)">krrishlala.substack.com</span>
-              </a>
-              <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(225,6,0,0.05);border:1px solid rgba(225,6,0,0.18);">
-                <span style="font-family:var(--font-term);font-size:10px;color:var(--accent);letter-spacing:0.15em;width:60px">HACKATHON</span>
-                <span style="font-family:var(--font-term);font-size:11px;color:var(--white)">Box Bots Hackathon</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(0,207,255,0.04);border:1px solid rgba(0,207,255,0.15);">
-                <span style="font-family:var(--font-term);font-size:10px;color:var(--arc);letter-spacing:0.15em;width:60px">HACKATHON</span>
-                <span style="font-family:var(--font-term);font-size:11px;color:var(--white)">UofT IEEE Hackathon</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(0,207,255,0.04);border:1px solid rgba(0,207,255,0.15);">
-                <span style="font-family:var(--font-term);font-size:10px;color:var(--arc);letter-spacing:0.15em;width:60px">CLUB</span>
-                <span style="font-family:var(--font-term);font-size:11px;color:var(--white)">UW ASIC Design Team</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <footer>
-    <div class="ft">© 2025 KRRISH LALA // JARVIS v3.0 // STARK INDUSTRIES · BUILT WITH COFFEE + LATE NIGHTS</div>
-    <div class="fv">ARC REACTOR: ONLINE</div>
-  </footer>
-
-</main>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ── CURSOR ──
-const cur = document.getElementById('cursor');
-const dot = document.getElementById('cursor-dot');
-let mx = 0, my = 0, dx = 0, dy = 0;
-
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cur.style.left = (mx - 7) + 'px';
-  cur.style.top  = (my - 7) + 'px';
-});
-
-setInterval(() => {
-  dx += (mx - dx) * 0.18;
-  dy += (my - dy) * 0.18;
-  dot.style.left = (dx - 2) + 'px';
-  dot.style.top  = (dy - 2) + 'px';
-}, 16);
-
-// ── CLOCK ──
-function tick() {
-  const t = new Date();
-  document.getElementById('ps-time').textContent = t.toTimeString().slice(0, 8);
-}
-setInterval(tick, 1000);
-tick();
-
-// ── ARC REACTOR POWER FLUCTUATION ──
-setInterval(() => {
-  const p = (99.1 + Math.random() * 0.8).toFixed(1);
-  document.getElementById('pwr').textContent = p + '%';
-}, 3000);
-
-// ── F1 GEAR & SPEED ──
-const gears = ['3', '4', '5', '6', '7', '8'];
-const spds  = [178, 201, 224, 251, 271, 287, 299, 312];
-
-setInterval(() => {
-  document.getElementById('gear').textContent = gears[Math.floor(Math.random() * gears.length)];
-  const s = spds[Math.floor(Math.random() * spds.length)];
-  document.getElementById('spd').innerHTML = s + '<br>KM/H';
-}, 2600);
-
-// ── SCROLL REVEAL ──
-const revs = document.querySelectorAll('.reveal');
-const revObserver = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 70);
-      revObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.08 });
-revs.forEach(r => revObserver.observe(r));
-
-// ── SKILL BARS ──
-const bars = document.querySelectorAll('.sk-fill');
-const barObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.width = e.target.dataset.w + '%';
-      barObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.4 });
-bars.forEach(b => { b.style.width = '0%'; barObserver.observe(b); });
-
-// ── ACTIVE NAV ──
-const sections = document.querySelectorAll('section, [id]');
-const navLinks = document.querySelectorAll('nav a');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 220) current = s.id;
-  });
-  navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-  });
-});
-
-// ── JARVIS GREETING ROTATION ──
-const greet = document.getElementById('jgreet');
-const msgs = [
-  '◈ GOOD MORNING. INITIALIZING INTERFACE...',
-  '◈ WELCOME BACK, KRRISH LALA.',
-  '◈ ALL SYSTEMS NOMINAL. ARC REACTOR AT 99.7%.',
-  '◈ SUIT INTEGRITY: 100%. READY FOR DEPLOYMENT.',
-  '◈ ANALYZING INCOMING RECRUITER. THREAT LEVEL: OPPORTUNITY.',
-  '◈ MARK L ONLINE. REPULSORS CHARGED.',
+<script>
+{
+const NOW=new Date(2026,10,30);
+const jobs=[
+ {t:"QEYSSat Simulator Development Intern",co:"Institute for Quantum Computing · Canadian Space Agency",short:"IQC",place:"Waterloo, ON",s:[2026,8],e:null,img:"assets/iqc.png",full:1,
+  b:["Engineered derivative-free optimizers (MADS and trust-region methods with linear and quadratic surrogates) over Latin hypercube starting points, running parallel HPC simulations to maximize QKD secret key rates.","Integrated a radiation-aware single-photon detector noise model across 7 core files and 4 channels of the QEYSSat simulation suite (970+ commits, 15+ contributors), regenerating a 180-day calibration dataset."],
+  tags:["Python","C++","MATLAB","C#","HPC"]},
+ {t:"ML Engineering Intern",co:"Rogers Communications · AI Strategy & Innovation",short:"Rogers",place:"Toronto, ON",s:[2026,0],e:[2026,3],img:"assets/rogers.png",
+  b:["Designed a production RAG pipeline over 46 internal documents (2,600 chunks) using Azure OpenAI ada-002 embeddings, a Snowflake vector store and GPT-4o, cutting HLD authoring time by 70% across 5+ business units.","Shipped a Copilot Studio and Power Automate front end within enterprise DLP governance; built agents in Amazon Bedrock and worked in Databricks."],
+  tags:["Azure OpenAI","Snowflake","Bedrock","Databricks"]},
+ {t:"Analog Design Member",co:"UW ASIC Design Team",short:"ASIC Team",place:"Waterloo, ON",s:[2025,8],e:null,img:"assets/asic.png",full:1,
+  b:["Designed a 5-transistor op-amp in XSchem on the SkyWater Sky130A 130nm PDK for TinyTapeout fabrication, validated in ngspice with DRC sign-off.","Own the transmitter bias generator of a PAM4 SerDes: Verilog-A model plus ngspice testbench."],
+  tags:["Sky130A","XSchem","ngspice","Verilog-A"]},
+ {t:"Software Development Intern",co:"BMS Solutions",short:"BMS Solutions",place:"Dubai, UAE",s:[2025,5],e:[2025,7],img:"assets/bms.png",
+  b:["Built a Flask and Gemini API chatbot serving 500+ daily inquiries; async I/O and response caching took latency from 4.2s to under 3s and raised throughput 25%.","Grew FAQ coverage from 60% to 90% through prompt engineering and intent classification."],
+  tags:["Flask","Gemini API","Python"]}
 ];
-let msgIndex = 0;
-
-setInterval(() => {
-  msgIndex = (msgIndex + 1) % msgs.length;
-  greet.style.opacity = '0';
-  setTimeout(() => {
-    greet.textContent = msgs[msgIndex];
-    greet.style.opacity = '1';
-  }, 400);
-}, 4500);
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=d=>d?M[d[1]]+" "+d[0]:"Present";
+const start=new Date(2025,5,1),end=new Date(2027,0,1),span=end-start;
+const pct=d=>((d-start)/span*100);
+const ds=a=>new Date(a[0],a[1],1),de=a=>a?new Date(a[0],a[1]+1,1):NOW;
+const months=(end.getFullYear()-2025)*12-5;
+let ax=[];for(let i=0;i<=months;i+=3){const d=new Date(2025,5+i,1);ax.push(`<span style="left:${pct(d)}%">${M[d.getMonth()]}${d.getMonth()===0||i===0?" "+String(d.getFullYear()).slice(2):""}</span>`)}
+const order=[...jobs].sort((a,b)=>ds(a.s)-ds(b.s));
+document.getElementById("tl").innerHTML=`<div class="axis">${ax.join("")}</div>`+order.map(j=>{const l=pct(ds(j.s)),r=pct(de(j.e));return `<div class="row"><div class="n">${j.short}<small>${j.place}</small></div><div class="track" style="--m:${100/months}%"><div class="bar${j.e?"":" cur"}" style="left:${l}%;width:${r-l}%" title="${fmt(j.s)} – ${fmt(j.e)}"></div><div class="today" style="left:${pct(NOW)}%"></div></div></div>`}).join("");
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job"><div class="when"><b>${fmt(j.s)} – ${fmt(j.e)}</b>${j.place}</div><div><div class="org"><div class="mark">${j.img?`<img src="${j.img}" alt=""${j.full?' class="full"':''}>`:j.mark}</div><div><h3>${j.t}</h3><div class="co">${j.co}</div></div></div><ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join("")}</div></div></article>`).join("");
+const feat=[
+ {k:"NVIDIA 6G Developer Program · C++20, CUDA",t:"Aerial signal processing modules",d:"Shipped ScaleModule (CUDA-graph tensor scaling, microsecond latency) and PowerNormModule (epsilon-guarded Lp normalization) into NVIDIA's open-source Aerial Framework, with full tests and review."},
+ {k:"Open source · NVIDIA Dynamo PR #5856",t:"Fixing LLM inference benchmarks",d:"Merged a fix for a regression that skewed throughput measurements across every benchmarking run in Dynamo's inference pipeline."},
+ {k:"LangGraph, PyTorch, FAISS",t:"Agentic factor research platform",d:"Multi-agent pipeline that reads research papers, writes and validates factor code against a 29-test suite; a differentiable weight learner lifted Sharpe from 1.86 to 2.01."},
+ {k:"Rust · 8 crates",t:"DeFi protocol simulation",d:"Blockchain core, PoW miner, secp256k1 wallet, mempool, AMM, lending with liquidation and a gossip network, built as decoupled services with no shared mutable state."},
+ {k:"Verilog · DE1-SoC · IC Hacks",t:"FPGA ray-sphere intersection engine",d:"Three-stage Q10.6 fixed-point pipeline taken through synthesis, place-and-route and timing closure, 30× faster than the CPU baseline."},
+ {k:"PyTorch, FastF1, Docker",t:"F1 telemetry anomaly detector",d:"CNN over 10,000+ laps from 20 race weekends reaching 91% accuracy; class imbalance corrected with IQR labelling, live dashboard on Hugging Face Spaces."}
+];
+document.getElementById("feat").innerHTML=feat.map(p=>`<div class="p"><div class="k">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p></div>`).join("");
+const idx=[
+ ["Quantum circuit emulator","n-qubit state-vector simulator with full gate set and measurement collapse, exposed to Python","C++17, pybind11"],
+ ["Stock portfolio tracker","Live P&L over server-sent events at P99 under 180ms with 50 concurrent sessions","Spring Boot, PostgreSQL, Next.js"],
+ ["AR interior design","Place furniture through the phone camera; CDN cut model loads from 3.8s to 1.2s","Three.js, WebXR, Node"],
+ ["AURA therapy bot","Speech companion for delirium patients at Grand River Hospital","Arduino, C++, Azure OpenAI"],
+ ["Bare-metal ARM OS","GPIO, UART, framebuffer and interrupts through register-level MMIO","ARMv6 assembly, C"],
+ ["SceneVision","ResNet-50 fine-tuned on 25,000 images, 89.7% validation accuracy","PyTorch, Hugging Face"],
+ ["Google Cloud logging","Structured log sample for the SDK's official docs (PR #1079)","Python"]
+];
+document.getElementById("idx").innerHTML=idx.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
 </script>
 </body>
 </html>
