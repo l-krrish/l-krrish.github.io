@@ -84,7 +84,12 @@ h2{font:500 clamp(28px,3vw,36px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.0
 .idx th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
 .idx td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .idx td:first-child{font-family:Newsreader,Georgia,serif;font-size:18px;white-space:nowrap}
-.idx td:last-child{color:var(--mute);font-size:14px}
+.idx td:nth-child(3){color:var(--mute);font-size:14px}
+.lk{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;font-weight:500}
+.idx .lk{margin-top:0;flex-direction:column;gap:2px}
+.lk a{display:inline-flex;align-items:center;gap:4px;color:var(--acc);text-decoration:none;white-space:nowrap;padding-block:2px}
+.lk a:hover{text-decoration:underline}
+.lk svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);border-top:1px solid var(--ink);padding-top:18px}
 .cols h3{font:600 15px Inter;margin:0 0 8px}
 .cols p{margin:0;color:var(--mute);font-size:15px}
@@ -139,7 +144,7 @@ footer .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
     <h2>Selected projects</h2>
     <p class="sub">Shipped to open source, deployed, or built end to end.</p>
     <div class="feat" id="feat"></div>
-    <div class="scroll"><table class="idx"><thead><tr><th>Also built</th><th>What it does</th><th>Stack</th></tr></thead><tbody id="idx"></tbody></table></div>
+    <div class="scroll"><table class="idx"><thead><tr><th>Also built</th><th>What it does</th><th>Stack</th><th>Links</th></tr></thead><tbody id="idx"></tbody></table></div>
   </div>
 </section>
 
@@ -194,24 +199,25 @@ const tlro=new ResizeObserver(fit);tlro.observe(document.getElementById("tl"));
 if(document.fonts)document.fonts.ready.then(fit);addEventListener("load",fit);
 document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job"><div class="when"><b>${fmt(j.s)} – ${fmt(j.e)}</b>${j.place}</div><div><div class="org"><div class="mark">${j.img?`<img src="${j.img}" alt=""${j.full?' class="full"':''}>`:j.mark}</div><div><h3>${j.t}</h3><div class="co">${j.co}</div></div></div><ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join("")}</div></div></article>`).join("");
 const feat=[
- {k:"NVIDIA 6G Developer Program · C++20, CUDA",t:"Aerial signal processing modules",d:"Shipped ScaleModule (CUDA-graph tensor scaling, microsecond latency) and PowerNormModule (epsilon-guarded Lp normalization) into NVIDIA's open-source Aerial Framework, with full tests and review."},
- {k:"Open source · NVIDIA Dynamo PR #5856",t:"Fixing LLM inference benchmarks",d:"Merged a fix for a regression that skewed throughput measurements across every benchmarking run in Dynamo's inference pipeline."},
- {k:"LangGraph, PyTorch, FAISS",t:"Agentic factor research platform",d:"Multi-agent pipeline that reads research papers, writes and validates factor code against a 29-test suite; a differentiable weight learner lifted Sharpe from 1.86 to 2.01."},
- {k:"Rust · 8 crates",t:"DeFi protocol simulation",d:"Blockchain core, PoW miner, secp256k1 wallet, mempool, AMM, lending with liquidation and a gossip network, built as decoupled services with no shared mutable state."},
- {k:"Verilog · DE1-SoC · IC Hacks",t:"FPGA ray-sphere intersection engine",d:"Three-stage Q10.6 fixed-point pipeline taken through synthesis, place-and-route and timing closure, 30× faster than the CPU baseline."},
- {k:"PyTorch, FastF1, Docker",t:"F1 telemetry anomaly detector",d:"CNN over 10,000+ laps from 20 race weekends reaching 91% accuracy; class imbalance corrected with IQR labelling, live dashboard on Hugging Face Spaces."}
+ {k:"NVIDIA 6G Developer Program · C++20, CUDA",t:"Aerial signal processing modules",d:"Shipped ScaleModule (CUDA-graph tensor scaling, microsecond latency) and PowerNormModule (epsilon-guarded Lp normalization) into NVIDIA's open-source Aerial Framework, with full tests and review.",l:[["GitHub", "https://github.com/l-krrish/aerial-framework"]]},
+ {k:"Open source · NVIDIA Dynamo PR #5856",t:"Fixing LLM inference benchmarks",d:"Merged a fix for a regression that skewed throughput measurements across every benchmarking run in Dynamo's inference pipeline.",l:[["Merged PR", "https://github.com/ai-dynamo/dynamo/pull/5856"]]},
+ {k:"LangGraph, PyTorch, FAISS",t:"Agentic factor research platform",d:"Multi-agent pipeline that reads research papers, writes and validates factor code against a 29-test suite; a differentiable weight learner lifted Sharpe from 1.86 to 2.01.",l:[["GitHub", "https://github.com/l-krrish/agentic-factor-research"]]},
+ {k:"Rust · 8 crates",t:"DeFi protocol simulation",d:"Blockchain core, PoW miner, secp256k1 wallet, mempool, AMM, lending with liquidation and a gossip network, built as decoupled services with no shared mutable state.",l:[["GitHub", "https://github.com/l-krrish/defi-chain"]]},
+ {k:"Verilog · DE1-SoC · IC Hacks",t:"FPGA ray-sphere intersection engine",d:"Three-stage Q10.6 fixed-point pipeline taken through synthesis, place-and-route and timing closure, 30× faster than the CPU baseline.",l:[["GitHub", "https://github.com/l-krrish/FPGA-IEEE-HACKATHON"]]},
+ {k:"PyTorch, FastF1, Docker",t:"F1 telemetry anomaly detector",d:"CNN over 10,000+ laps from 20 race weekends reaching 91% accuracy; class imbalance corrected with IQR labelling, live dashboard on Hugging Face Spaces.",l:[["GitHub", "https://github.com/l-krrish/f1-anomaly-detector"]]}
 ];
-document.getElementById("feat").innerHTML=feat.map(p=>`<div class="p"><div class="k">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p></div>`).join("");
+const lk=a=>a&&a.length?`<div class="lk">${a.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7"/></svg></a>`).join("")}</div>`:"";
+document.getElementById("feat").innerHTML=feat.map(p=>`<div class="p"><div class="k">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p>${lk(p.l)}</div>`).join("");
 const idx=[
- ["Quantum circuit emulator","n-qubit state-vector simulator with full gate set and measurement collapse, exposed to Python","C++17, pybind11"],
- ["Stock portfolio tracker","Live P&L over server-sent events at P99 under 180ms with 50 concurrent sessions","Spring Boot, PostgreSQL, Next.js"],
- ["AR interior design","Place furniture through the phone camera; CDN cut model loads from 3.8s to 1.2s","Three.js, WebXR, Node"],
- ["AURA therapy bot","Speech companion for delirium patients at Grand River Hospital","Arduino, C++, Azure OpenAI"],
- ["Bare-metal ARM OS","GPIO, UART, framebuffer and interrupts through register-level MMIO","ARMv6 assembly, C"],
- ["SceneVision","ResNet-50 fine-tuned on 25,000 images, 89.7% validation accuracy","PyTorch, Hugging Face"],
- ["Google Cloud logging","Structured log sample for the SDK's official docs (PR #1079)","Python"]
+ ["Quantum circuit emulator","n-qubit state-vector simulator with full gate set and measurement collapse, exposed to Python","C++17, pybind11",[["GitHub", "https://github.com/l-krrish/quantum-emulator"]]],
+ ["Stock portfolio tracker","Live P&L over server-sent events at P99 under 180ms with 50 concurrent sessions","Spring Boot, PostgreSQL, Next.js",[]],
+ ["AR interior design","Place furniture through the phone camera; CDN cut model loads from 3.8s to 1.2s","Three.js, WebXR, Node",[["GitHub", "https://github.com/l-krrish/ar-furniture-app"]]],
+ ["AURA therapy bot","Speech companion for delirium patients at Grand River Hospital","Arduino, C++, Azure OpenAI",[["GitHub", "https://github.com/l-krrish/AURA"]]],
+ ["Bare-metal ARM OS","GPIO, UART, framebuffer and interrupts through register-level MMIO","ARMv6 assembly, C",[["GitHub", "https://github.com/l-krrish/baking-pi"]]],
+ ["SceneVision","ResNet-50 fine-tuned on 25,000 images, 89.7% validation accuracy","PyTorch, Hugging Face",[["GitHub", "https://github.com/l-krrish/image-classifier"], ["Hugging Face", "https://huggingface.co/spaces/l-krrish/intel-image-classifier"]]],
+ ["Google Cloud logging","Structured log sample for the SDK's official docs (PR #1079)","Python",[["Merged PR", "https://github.com/googleapis/python-logging/pull/1079"]]]
 ];
-document.getElementById("idx").innerHTML=idx.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+document.getElementById("idx").innerHTML=idx.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${lk(r[3])}</td></tr>`).join("");
 }
 </script>
 </body>
