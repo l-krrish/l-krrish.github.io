@@ -120,7 +120,7 @@ footer .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
         <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/krrish-lala">krrish-lala</a></dd>
         <dt>Based</dt><dd>Waterloo, Ontario</dd>
       </dl>
-      <div class="now"><span>Fall 2026</span> · Finished a co-op on the QEYSSat satellite QKD mission at the Institute for Quantum Computing, optimizing secret key rates and modelling detector noise.</div>
+      <div class="now"><span>Now</span> · Building <a href="https://github.com/l-krrish/ustack">ustack</a>, an async userspace TCP/IP stack in Rust that stays within <span style="white-space:nowrap">10–20%</span> of the Linux kernel on lossy links.</div>
     </aside>
   </div>
 </header>
@@ -199,16 +199,17 @@ const tlro=new ResizeObserver(fit);tlro.observe(document.getElementById("tl"));
 if(document.fonts)document.fonts.ready.then(fit);addEventListener("load",fit);
 document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job"><div class="when"><b>${fmt(j.s)} – ${fmt(j.e)}</b>${j.place}</div><div><div class="org"><div class="mark">${j.img?`<img src="${j.img}" alt=""${j.full?' class="full"':''}>`:j.mark}</div><div><h3>${j.t}</h3><div class="co">${j.co}</div></div></div><ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join("")}</div></div></article>`).join("");
 const feat=[
+ {k:"Rust · Tokio · Linux TAP",t:"ustack: userspace TCP/IP stack",d:"Ethernet, ARP, IPv4, ICMP and TCP from scratch, with all eleven RFC 9293 states, SACK recovery, and Reno and CUBIC. A sans-IO core makes it fuzzable and model-checkable; fuzzing found four real protocol bugs, and profiling took throughput from 744\u00a0MiB/s to 1.71\u00a0GiB/s.",l:[["GitHub","https://github.com/l-krrish/ustack"]]},
  {k:"NVIDIA 6G Developer Program · C++20, CUDA",t:"Aerial signal processing modules",d:"Shipped ScaleModule (CUDA-graph tensor scaling, microsecond latency) and PowerNormModule (epsilon-guarded Lp normalization) into NVIDIA's open-source Aerial Framework, with full tests and review.",l:[["GitHub", "https://github.com/l-krrish/aerial-framework"]]},
  {k:"Open source · NVIDIA Dynamo PR #5856",t:"Fixing LLM inference benchmarks",d:"Merged a fix for a regression that skewed throughput measurements across every benchmarking run in Dynamo's inference pipeline.",l:[["Merged PR", "https://github.com/ai-dynamo/dynamo/pull/5856"]]},
  {k:"LangGraph, PyTorch, FAISS",t:"Agentic factor research platform",d:"Multi-agent pipeline that reads research papers, writes and validates factor code against a 29-test suite; a differentiable weight learner lifted Sharpe from 1.86 to 2.01.",l:[["GitHub", "https://github.com/l-krrish/agentic-factor-research"]]},
  {k:"Rust · 8 crates",t:"DeFi protocol simulation",d:"Blockchain core, PoW miner, secp256k1 wallet, mempool, AMM, lending with liquidation and a gossip network, built as decoupled services with no shared mutable state.",l:[["GitHub", "https://github.com/l-krrish/defi-chain"]]},
- {k:"Verilog · DE1-SoC · IC Hacks",t:"FPGA ray-sphere intersection engine",d:"Three-stage Q10.6 fixed-point pipeline taken through synthesis, place-and-route and timing closure, 30× faster than the CPU baseline.",l:[["GitHub", "https://github.com/l-krrish/FPGA-IEEE-HACKATHON"]]},
- {k:"PyTorch, FastF1, Docker",t:"F1 telemetry anomaly detector",d:"CNN over 10,000+ laps from 20 race weekends reaching 91% accuracy; class imbalance corrected with IQR labelling, live dashboard on Hugging Face Spaces.",l:[["GitHub", "https://github.com/l-krrish/f1-anomaly-detector"]]}
+ {k:"Verilog · DE1-SoC · IC Hacks",t:"FPGA ray-sphere intersection engine",d:"Three-stage Q10.6 fixed-point pipeline taken through synthesis, place-and-route and timing closure, 30× faster than the CPU baseline.",l:[["GitHub", "https://github.com/l-krrish/FPGA-IEEE-HACKATHON"]]}
 ];
 const lk=a=>a&&a.length?`<div class="lk">${a.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7"/></svg></a>`).join("")}</div>`:"";
 document.getElementById("feat").innerHTML=feat.map(p=>`<div class="p"><div class="k">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p>${lk(p.l)}</div>`).join("");
 const idx=[
+ ["F1 telemetry anomaly detector","CNN over 10,000+ laps from 20 race weekends, 91% accuracy, live dashboard on Hugging Face Spaces","PyTorch, FastF1, Docker",[["GitHub","https://github.com/l-krrish/f1-anomaly-detector"]]],
  ["Quantum circuit emulator","n-qubit state-vector simulator with full gate set and measurement collapse, exposed to Python","C++17, pybind11",[["GitHub", "https://github.com/l-krrish/quantum-emulator"]]],
  ["Stock portfolio tracker","Live P&L over server-sent events at P99 under 180ms with 50 concurrent sessions","Spring Boot, PostgreSQL, Next.js",[]],
  ["AR interior design","Place furniture through the phone camera; CDN cut model loads from 3.8s to 1.2s","Three.js, WebXR, Node",[["GitHub", "https://github.com/l-krrish/ar-furniture-app"]]],
